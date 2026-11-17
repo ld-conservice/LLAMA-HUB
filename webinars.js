@@ -297,5 +297,19 @@ var WEBINARS=[
     dateCST:"2027-03-29T10:00", durLabel:"Half-day", endLabel:"ends 2:30 PM ET",
     skills:["strategy"],
     overview:"A curated look at emerging learning technologies that go beyond traditional LMS and authoring tools, supporting new formats, engagement, performance support, and learning in the flow of work. Live demos and expert insight into where these tools add value now and next.",
-    link:"https://trainingindustry.com/webinar/learning-technologies/learning-tech-showcase-emerging-technologies-3/" }
+    link:"https://trainingindustry.com/webinar/learning-technologies/learning-tech-showcase-emerging-technologies-3/" },
+
+  { title:"AI Made Course Building Easy. Now What?",
+    host:"Markus Bernhardt & Panopto · Training Magazine Network",
+    dateCST:"2026-12-08T14:00", durLabel:"1 hr",
+    skills:["ai","authoring"],
+    overview:"AI can turn a webinar or a stack of SOPs into a course in minutes, which raises questions most teams haven't settled. Markus Bernhardt and Panopto examine when existing content is the right starting point, where people need to stay in the loop, and how the training team's role shifts from producing content to standing behind it.",
+    link:"https://www.trainingmagnetwork.com/events/4660" },
+
+  { title:"AI-Powered, Human-Governed: What the New Learning Paradigm Asks of L&D",
+    host:"Cara Halter, Tom Pizer, Peggy Durbin & Ella Richardson · GP Strategies",
+    dateCST:"2026-12-02T13:00", durLabel:"45 min",
+    skills:["ai","strategy"],
+    overview:"A GP Strategies panel on the shifts reshaping enterprise learning: from discrete courses to continuous ecosystems, one-size-fits-all content to personalized experiences, and completion tracking to validated performance. Where organizations are gaining ground, where they're stuck, and why effective AI-powered learning still depends on people to govern it.",
+    link:"https://www.gpstrategies.com/webinar/ai-powered-learning-paradigm/" }
 ];
