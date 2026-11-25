@@ -311,5 +311,40 @@ var WEBINARS=[
     dateCST:"2026-12-02T13:00", durLabel:"45 min",
     skills:["ai","strategy"],
     overview:"A GP Strategies panel on the shifts reshaping enterprise learning: from discrete courses to continuous ecosystems, one-size-fits-all content to personalized experiences, and completion tracking to validated performance. Where organizations are gaining ground, where they're stuck, and why effective AI-powered learning still depends on people to govern it.",
-    link:"https://www.gpstrategies.com/webinar/ai-powered-learning-paradigm/" }
+    link:"https://www.gpstrategies.com/webinar/ai-powered-learning-paradigm/" },
+
+  { title:"Building Blended Learning Campaigns with AI",
+    host:"Garima Gupta · Training Magazine Network",
+    dateCST:"2026-12-03T14:00", durLabel:"1 hr",
+    skills:["ai","strategy"],
+    overview:"Garima Gupta shows how to turn a single course or workshop into a full blended learning campaign, using AI to plan the sequence, build connected practice and feedback activities, and reduce design effort, while keeping human judgment on activity choice and quality. Leave with an approach you can apply to a program you already own.",
+    link:"https://www.trainingmagnetwork.com/events/4613" },
+
+  { title:"Untrain Your Brain: Breaking Bad L&D Thinking Habits",
+    host:"Ann Herrmann-Nehdi · Training Magazine Network",
+    dateCST:"2026-12-08T11:00", durLabel:"1 hr",
+    skills:["strategy"],
+    overview:"Ann Herrmann-Nehdi names six thinking traps that quietly block learning and offers REWIRED, a seven-move framework built on Whole Brain Thinking, to surface and undo them. Includes design prompts to audit or refresh any program and a way to design for all four thinking preferences, not just your own.",
+    link:"https://www.trainingmagnetwork.com/events/4661" },
+
+  { title:"Before You Train for It, Rewire It: Human-AI Task Analysis for L&D",
+    host:"Josh Cavalier · Training Magazine Network",
+    dateCST:"2026-12-15T14:00", durLabel:"1 hr",
+    skills:["ai","strategy"],
+    overview:"Josh Cavalier, author of Applying AI in L&D, shows how to move upstream of the AI decisions usually made in IT or operations. Break a real workflow into tasks, use the Human-AI Task Scale to decide how much AI should handle, weigh the risk of getting it wrong, and pinpoint the new skills people need once the work shifts.",
+    link:"https://www.trainingmagnetwork.com/events/4639" },
+
+  { title:"Design Custom and Cohesive AI Icons and Illustrations",
+    host:"Christy Tucker · Training Magazine Network",
+    dateCST:"2027-01-07T14:00", durLabel:"1 hr",
+    skills:["ai","authoring"],
+    overview:"Christy Tucker shares a structured, tool-agnostic prompt framework for generating icons and illustrations that match in style and color palette. Practice building an icon set from a single prompt, use reference images to keep a consistent look, and leave with reusable style prompts and a workflow for cohesive course visuals.",
+    link:"https://www.trainingmagnetwork.com/events/4662" },
+
+  { title:"Turning Training Data into Results: The Flywheel Effect",
+    host:"Scott Nutter · Training Magazine Network",
+    dateCST:"2027-01-12T11:00", durLabel:"1 hr",
+    skills:["strategy"],
+    overview:"Scott Nutter applies the virtuous-cycle idea to training data through the Data for Decision-making (D4D) framework, where one good result fuels the next. A low-data-literacy approach to turning metrics into business results, with real-world scenarios and guidance on discussing data-driven decisions with leadership.",
+    link:"https://www.trainingmagnetwork.com/events/4671" }
 ];
