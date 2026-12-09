@@ -19,6 +19,14 @@
 /* EDIT MONTHLY: add/remove rows below. dateCST = start in U.S. Central, 24h.
    Past dates auto-hide. For half-day events set durLabel + endLabel. */
 var WEBINARS=[
+  { title:"Live in Articulate: Vibe Coding for Training and L&D",
+    host:"Garima Gupta · Training Magazine Network",
+    dateCST:"2027-01-21T11:00", durLabel:"1 hr",
+    skills:["ai","authoring"],
+    spotlight:true,
+    overview:"Garima Gupta shows how AI-generated code lets instructional designers build interactive learning tools — scenarios, calculators, simulations — without a developer. She covers how to decide what is worth building, how to design it for learning, and how to tell when a project needs professional support.",
+    link:"https://www.trainingmagnetwork.com/events/4648?gref=TMN_SA1_120926" },
+
   { title:"Learning is an Investment. Can You Prove It?",
     host:"Rafael Santamaria & Jack Pappara · Docebo",
     dateCST:"2026-09-24T09:00", durLabel:"1 hr",

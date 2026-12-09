@@ -125,6 +125,20 @@
   .wb-card .wb-overview{font-size:13.5px;color:var(--dark-gray);line-height:1.55;}
   .wb-card .wb-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:4px;}
   .wb-card.wb-hidden{display:none;}
+  /* ---- spotlight card ---- */
+  .wb-card.wb-spot{border-color:rgba(119,188,31,.6);
+    box-shadow:0 0 0 1px rgba(119,188,31,.35), 0 14px 40px -12px rgba(119,188,31,.45);
+    background:linear-gradient(160deg,rgba(119,188,31,.10),rgba(255,255,255,0) 55%);}
+  .wb-card.wb-spot:hover{border-color:rgba(119,188,31,.85);}
+  .wb-spot-badge{position:absolute;top:14px;right:14px;z-index:4;display:flex;align-items:center;gap:5px;
+    font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#3d6b10;
+    background:rgba(119,188,31,.20);border:1px solid rgba(119,188,31,.45);padding:4px 9px 4px 7px;border-radius:999px;}
+  .wb-spot-badge .sp{width:26px;height:26px;display:block;margin:-6px 0;pointer-events:none;}
+  /* sparkle animation layer over the whole card — never blocks clicks */
+  .wb-spot-fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;border-radius:18px;opacity:.9;}
+  .wb-spot-fx dotlottie-wc{width:100%;height:100%;display:block;}
+  .wb-card.wb-spot .wb-top,.wb-card.wb-spot .wb-meta,.wb-card.wb-spot .wb-zones,
+  .wb-card.wb-spot .wb-skills,.wb-card.wb-spot .wb-overview,.wb-card.wb-spot .wb-foot{position:relative;z-index:3;}
 
   .wb-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
   .wb-when{display:inline-flex;align-items:center;gap:7px;font-family:var(--hfont);font-weight:600;
@@ -964,6 +978,7 @@
           <a class="res-link" href="https://storyset.com/" target="_blank" rel="noopener"><span class="res-t">Storyset ↗</span><span class="res-d">Free, customizable illustrations for courses and decks.</span></a>
           <a class="res-link" href="https://coolors.co/" target="_blank" rel="noopener"><span class="res-t">Coolors ↗</span><span class="res-d">Fast palette generator for exploring color combos.</span></a>
           <a class="res-link" href="https://www.streamlinehq.com/" target="_blank" rel="noopener"><span class="res-t">Streamline ↗</span><span class="res-d">Huge icon &amp; illustration library for visual content.</span></a>
+          <a class="res-link" href="https://lottiefiles.com/free-animations" target="_blank" rel="noopener"><span class="res-t">LottieFiles ↗</span><span class="res-d">Free, lightweight animations to drop into courses, decks, and the hub.</span></a>
         </div>
       </div>
 
@@ -971,6 +986,7 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-wc@0.3.3/dist/dotlottie-wc.js" type="module"></script>
 <script src="webinars.js"></script>
 <script>
   // user's uploaded llama brand mark (Noun Project credit text stripped from render)
@@ -1280,12 +1296,20 @@ function wbIsLive(w){return new Date(w.dateCST)>=new Date(new Date().toDateStrin
 
 function wbBuild(){
   var g=document.getElementById('wbGrid');
-  var live=WEBINARS.filter(wbIsLive).sort(function(a,b){return new Date(a.dateCST)-new Date(b.dateCST);});
+  var live=WEBINARS.filter(wbIsLive).sort(function(a,b){
+    if(!!a.spotlight!==!!b.spotlight)return a.spotlight?-1:1;
+    return new Date(a.dateCST)-new Date(b.dateCST);
+  });
   g.innerHTML=live.map(function(w){
     var d=new Date(w.dateCST);
     var dstr=d.toLocaleDateString(undefined,{month:'short',day:'numeric',weekday:'short'});
     var dur=w.durLabel?'<span class="wb-dur">'+w.durLabel+(w.endLabel?' · '+w.endLabel:'')+'</span>':'';
-    return '<article class="wb-card" data-skills="'+w.skills.join(' ')+'">'
+    var fx=w.spotlight
+      ?'<div class="wb-spot-fx"><dotlottie-wc src="assets/sparkle.lottie" autoplay loop speed="0.8"></dotlottie-wc></div>'
+       +'<div class="wb-spot-badge"><dotlottie-wc class="sp" src="assets/sparkle.lottie" autoplay loop></dotlottie-wc>Spotlight</div>'
+      :'';
+    return '<article class="wb-card'+(w.spotlight?' wb-spot':'')+'" data-skills="'+w.skills.join(' ')+'">'
+      +fx
       +'<div class="wb-top"><div><h3>'+w.title+'</h3><div class="wb-host">'+w.host+'</div></div></div>'
       +'<div class="wb-meta"><span class="wb-when"><span class="wb-dot"></span>'+dstr+'</span>'+dur+'</div>'
       +wbZoneStrip(w.dateCST)
