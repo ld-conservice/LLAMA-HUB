@@ -136,7 +136,7 @@
   .wb-spot-badge .sp{width:26px;height:26px;display:block;margin:-6px 0;pointer-events:none;}
   /* sparkle animation layer over the whole card — never blocks clicks */
   .wb-spot-fx{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden;border-radius:18px;opacity:.9;}
-  .wb-spot-fx dotlottie-wc{width:100%;height:100%;display:block;}
+  .wb-spot-fx>svg,.wb-spot-fx>div{width:100%!important;height:100%!important;display:block;}
   .wb-card.wb-spot .wb-top,.wb-card.wb-spot .wb-meta,.wb-card.wb-spot .wb-zones,
   .wb-card.wb-spot .wb-skills,.wb-card.wb-spot .wb-overview,.wb-card.wb-spot .wb-foot{position:relative;z-index:3;}
 
@@ -986,7 +986,8 @@
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-wc@0.3.3/dist/dotlottie-wc.js" type="module"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+<script src="assets/sparkle.js"></script>
 <script src="webinars.js"></script>
 <script>
   // user's uploaded llama brand mark (Noun Project credit text stripped from render)
@@ -1305,8 +1306,8 @@ function wbBuild(){
     var dstr=d.toLocaleDateString(undefined,{month:'short',day:'numeric',weekday:'short'});
     var dur=w.durLabel?'<span class="wb-dur">'+w.durLabel+(w.endLabel?' · '+w.endLabel:'')+'</span>':'';
     var fx=w.spotlight
-      ?'<div class="wb-spot-fx"><dotlottie-wc src="assets/sparkle.lottie" autoplay loop speed="0.8"></dotlottie-wc></div>'
-       +'<div class="wb-spot-badge"><dotlottie-wc class="sp" src="assets/sparkle.lottie" autoplay loop></dotlottie-wc>Spotlight</div>'
+      ?'<div class="wb-spot-fx" data-sparkle="full"></div>'
+       +'<div class="wb-spot-badge"><span class="sp" data-sparkle="badge"></span>Spotlight</div>'
       :'';
     return '<article class="wb-card'+(w.spotlight?' wb-spot':'')+'" data-skills="'+w.skills.join(' ')+'">'
       +fx
@@ -1328,6 +1329,21 @@ function wbFilter(skill){
   });
   document.getElementById('wbEmpty').classList.toggle('show',shown===0);
 }
+// Mount the sparkle animation into every spotlight slot using lottie-web.
+// Animation JSON is inlined (assets/sparkle.js) so there is no .lottie file to
+// fetch and no MIME-type dependency — works on GitHub Pages as-is.
+function wbMountSparkles(){
+  if(typeof lottie==='undefined'||typeof SPARKLE_LOTTIE==='undefined')return;
+  document.querySelectorAll('#wbGrid [data-sparkle]').forEach(function(el){
+    if(el.dataset.mounted)return;el.dataset.mounted='1';
+    var slice=el.getAttribute('data-sparkle')==='full';
+    lottie.loadAnimation({
+      container:el,renderer:'svg',loop:true,autoplay:true,
+      animationData:JSON.parse(JSON.stringify(SPARKLE_LOTTIE)),
+      rendererSettings:{preserveAspectRatio:slice?'xMidYMid slice':'xMidYMid meet'}
+    });
+  });
+}
 (function(){
   var bar=document.querySelector('.wb-filters[data-scope="webinars"]');
   if(!bar)return;
@@ -1338,6 +1354,7 @@ function wbFilter(skill){
     });
   });
   wbBuild();
+  wbMountSparkles();
 })();
 
 </script>
