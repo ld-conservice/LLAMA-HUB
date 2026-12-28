@@ -27,6 +27,13 @@ var WEBINARS=[
     overview:"Garima Gupta shows how AI-generated code lets instructional designers build interactive learning tools — scenarios, calculators, simulations — without a developer. She covers how to decide what is worth building, how to design it for learning, and how to tell when a project needs professional support.",
     link:"https://www.trainingmagnetwork.com/events/4648?gref=TMN_SA1_120926" },
 
+  { title:"Cut the Clutter: 6 Ways to Make Slides More Visual",
+    host:"Mike Parkinson · Training Magazine Network",
+    dateCST:"2027-01-19T11:00", durLabel:"1 hr",
+    skills:["strategy","authoring"],
+    overview:"Billion Dollar Graphics' Mike Parkinson teaches six techniques for turning text-heavy content into clearer, more professional slides, demonstrating each change on real slides with a repeatable approach you can reuse on everyday decks.",
+    link:"https://www.trainingmagnetwork.com/events/4697?gref=TMN_SA2_122826" },
+
   { title:"Learning is an Investment. Can You Prove It?",
     host:"Rafael Santamaria & Jack Pappara · Docebo",
     dateCST:"2026-09-24T09:00", durLabel:"1 hr",
